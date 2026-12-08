@@ -1,0 +1,45 @@
+{
+    "manifest_version":  3,
+    "name":  "X Post Extractor",
+    "version":  "1.0.0",
+    "description":  "Extract text from X (Twitter) posts and threads.",
+    "permissions":  [
+                        "activeTab",
+                        "storage",
+                        "scripting",
+                        "tabs",
+                        "downloads"
+                    ],
+    "host_permissions":  [
+                             "https://*.x.com/*",
+                             "https://*.twitter.com/*"
+                         ],
+    "action":  {
+                   "default_popup":  "popup.html",
+                   "default_icon":  {
+                                        "16":  "images/icon16.png",
+                                        "48":  "images/icon48.png",
+                                        "128":  "images/icon128.png"
+                                    }
+               },
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://*.x.com/*",
+                                                "https://*.twitter.com/*"
+                                            ],
+                                "js":  [
+                                           "content.js"
+                                       ]
+                            }
+                        ],
+    "background":  {
+                       "service_worker":  "background.js"
+                   },
+    "options_page":  "options.html",
+    "icons":  {
+                  "16":  "images/icon16.png",
+                  "48":  "images/icon48.png",
+                  "128":  "images/icon128.png"
+              }
+}

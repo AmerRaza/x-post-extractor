@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X Post Extractor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>X Post Extractor</h1>
+      <p class="subtitle">Grab text from posts and threads</p>
+    </header>
+
+    <div id="not-on-twitter" class="section hidden">
+      <p class="muted">Open a post on X (Twitter) to extract it.</p>
+      <button id="open-twitter" class="primary-btn">Open X.com</button>
+    </div>
+
+    <div id="on-twitter" class="section hidden">
+      <div class="action-row">
+        <button id="extract-post" class="primary-btn">Extract post</button>
+        <button id="extract-thread" class="primary-btn secondary">Extract thread</button>
+      </div>
+
+      <div id="progress-container" class="progress-container hidden">
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="progress-text" class="progress-text">0%</div>
+      </div>
+
+      <div id="status-message" class="status-message"></div>
+
+      <div id="extracted-content" class="hidden">
+        <div class="control-panel">
+          <button id="copy-text">Copy</button>
+          <button id="download-text">TXT</button>
+          <button id="download-markdown">Markdown</button>
+          <button id="download-html">HTML</button>
+          <button id="download-pdf">PDF</button>
+        </div>
+        <textarea id="content-display" readonly placeholder="Extracted content will show up here..."></textarea>
+      </div>
+    </div>
+
+    <footer>
+      <a href="#" id="open-options">Options</a>
+      <span class="footer-sep">·</span>
+      <span class="footer-note">v1.0.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
